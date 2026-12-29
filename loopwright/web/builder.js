@@ -1,5 +1,7 @@
 'use strict';
 // Graphical process-model editor.
+const UNITS = {tau: 'min', theta: 'min', lead: 'min', lag: 'min', delay: 'min', period: 'min', rate: 'units/min', stiction: '%', backlash: '%'};
+const withUnit = (type, k) => { const u = type === 'integrator' && k === 'gain' ? 'per min' : UNITS[k]; return u ? `${k}, ${u}` : k; };
 const Builder = {
   spec: null, sel: null, armed: null, dirty: false, pos: {}, vals: {},
   load(spec) { this.spec = JSON.parse(JSON.stringify(spec)); this.sel = this.armed = null; this.dirty = false; this.layout(); },
@@ -79,9 +81,9 @@ const Builder = {
       for (const o of this.spec.blocks) for (const k in o.inputs || {}) if (o.inputs[k] === old) o.inputs[k] = v;
       for (const p of [...this.spec.pvs, ...(this.spec.dos || [])]) if (p.source === old) p.source = v; for (const t of this.spec.tunables || []) if (t.block === old) t.block = v;
       this.pos[v] = this.pos[old]; delete this.pos[old]; b.id = this.sel = v; this.change(); });
-    for (const [k, d] of Object.entries(c.params)) field(f, k, b.params[k] ?? d, v => { b.params[k] = typeof d === 'number' ? +v : v; this.dirty = true; $('#bnote').textContent = 'Edited. Not running yet.'; }, c.choices[k]);
+    for (const [k, d] of Object.entries(c.params)) field(f, withUnit(b.type, k), b.params[k] ?? d, v => { b.params[k] = typeof d === 'number' ? +v : v; this.dirty = true; $('#bnote').textContent = 'Edited. Not running yet.'; }, c.choices[k]);
     el.append(h('h3', 'Inputs')); const g = form(el), ids = ['', ...this.sources(), ...this.spec.blocks.map(b => b.id)];
-    for (const p of c.ports) field(g, p, b.inputs[p] ?? '', v => { if (v) b.inputs[p] = v; else delete b.inputs[p]; this.change(); }, ids);
+    for (const p of c.ports) field(g, withUnit(b.type, p), b.inputs[p] ?? '', v => { if (v) b.inputs[p] = v; else delete b.inputs[p]; this.change(); }, ids);
     const feeds = this.spec.blocks.filter(o => Object.values(o.inputs || {}).includes(b.id)).map(o => o.id); el.append(h('p', feeds.length ? 'Feeds: ' + feeds.join(', ') : 'Feeds no other block.'));
     el.append(btn('Delete block', () => { this.spec.blocks = this.spec.blocks.filter(o => o !== b); for (const o of this.spec.blocks) for (const k in o.inputs || {}) if (o.inputs[k] === b.id) delete o.inputs[k];
       this.spec.tunables = (this.spec.tunables || []).filter(t => t.block !== b.id); this.spec.dos = (this.spec.dos || []).filter(d => d.source !== b.id); delete this.pos[b.id]; this.sel = null; this.change(); }));
