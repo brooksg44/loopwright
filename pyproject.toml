@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopwright"
+version = "0.1.0"
+description = "Open-source process control training simulator: PID, advanced regulatory control, MPC and a graphical process-model builder"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+loopwright = "loopwright.__main__:main"
+
+[tool.setuptools]
+packages = ["loopwright"]
+
+[tool.setuptools.package-data]
+loopwright = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

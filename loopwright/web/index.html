@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopwright</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e5f'/%3E%3Cpath d='M4 22C9 22 9 8 14 8s4 11 8 11 3-4 6-4' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Loopwright</h1>
+  <label>Process <select id="model"></select></label>
+  <label>Strategy <select id="strategy"></select></label>
+  <div class="clock">
+    <button id="run" class="primary">Run</button>
+    <button id="advance" title="Advance one tenth of the trend width">Skip ahead</button>
+    <label>Speed <select id="speed"></select></label>
+    <output id="time">0.0 min</output>
+  </div>
+  <div class="files">
+    <button id="open">Open</button><a class="button" href="/api/save" download>Save</a>
+    <a class="button" href="/api/csv" download>Export CSV</a><button id="theme" title="Switch light and dark">Theme</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+</header>
+<main>
+  <section id="trendbox" aria-label="Trend">
+    <div class="bar">
+      <div id="legend"></div>
+      <label>Show <select id="span"></select></label>
+      <label>PV scale <input id="ylow" size="4" aria-label="Scale low"> to <input id="yhigh" size="4" aria-label="Scale high"> %</label>
+      <button id="zoom">Zoom to data</button><button id="full">Full scale</button><button id="freeze">Freeze</button>
+    </div>
+    <canvas id="trend"></canvas>
+    <div id="readout"></div>
+  </section>
+  <aside id="faces" aria-label="Controllers"></aside>
+  <section id="panel">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="body"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="trend.js"></script>
+<script src="builder.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
