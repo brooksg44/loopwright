@@ -42,7 +42,7 @@ function faces() {
   const el = $('#faces'); el.innerHTML = '';
   S.loops.forEach((l, i) => {
     const d = h('div', ''); d.className = 'face'; const modes = ['MAN', 'AUTO', ...(l.has_cas ? ['CAS'] : [])];
-    d.innerHTML = `<h2>${esc(l.name)} <span>${esc(l.title)}</span></h2><div class="modes">${modes.map(m => `<button data-m="${m}">${m}</button>`).join('')}</div>
+    d.innerHTML = `<h2>${esc(l.name)} <span>${esc(l.title)}</span></h2><div class="range">Range ${num(l.span[0])} to ${num(l.span[1])} ${esc(l.span[2])}</div><div class="modes">${modes.map(m => `<button data-m="${m}">${m}</button>`).join('')}</div>
       <div class="gauge">${[['PV', '--s1'], ['SP', '--dim'], ['OUT', '--o1']].map(([n, c]) => `<span>${n}</span><div class="track"><b data-b="${n}" style="background:var(${c})"></b></div><span class="num" data-v="${n}"></span>`).join('')}</div>
       ${['SP', 'OUT'].map(n => `<div class="entry"><span>${n}</span><button data-j="${n}-" aria-label="Lower ${n}">−</button><input data-e="${n}" aria-label="New ${n}" placeholder="new ${n}, ${n === 'SP' ? esc(l.span[2]) : '%'}"><button data-j="${n}+" aria-label="Raise ${n}">+</button></div>`).join('')}
       <div class="stats"></div><div class="alarm"></div>`;
